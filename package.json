@@ -1,0 +1,39 @@
+{
+  "name": "crux-assistant",
+  "displayName": "CRUX Assistant",
+  "description": "AI coding assistant for CRUX development",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["AI", "Programming Languages"],
+  "activationEvents": ["onLanguage:rust"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "crux-assistant.suggest",
+        "title": "Get AI Suggestion",
+        "when": "editorTextFocus"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "crux-assistant.suggest", 
+        "key": "ctrl+shift+space",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.28",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
